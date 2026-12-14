@@ -8,18 +8,19 @@ Official **Model Context Protocol (MCP)** server for **The iA Observatory** ([ho
 
 ## 🚀 Fastest Setup: Remote Streamable-HTTP MCP (Zero Local Install)
 
-Horizon runs a native **MCP `2025-03-26` / `2024-11-05` Streamable-HTTP JSON-RPC 2.0 server** directly at:
+Horizon runs a native **MCP `2025-03-26` / `2024-11-05` Streamable-HTTP JSON-RPC 2.0 server** behind its stateless WAF-neutral Edge Gateway at:
 
 ```
-https://horizon.iaudits.com.au/mcp
+https://mcp.iaudits.com.au/mcp
 ```
+*(Direct origin fallback: `https://horizon.iaudits.com.au/mcp`)*
 
 ### Claude Desktop / Cursor / Windsurf / Antigravity (`mcp.json`)
 ```json
 {
   "mcpServers": {
     "horizon-ia-observatory": {
-      "url": "https://horizon.iaudits.com.au/mcp"
+      "url": "https://mcp.iaudits.com.au/mcp"
     }
   }
 }
@@ -27,7 +28,7 @@ https://horizon.iaudits.com.au/mcp
 
 ### Claude Code CLI
 ```bash
-claude mcp add --transport http horizon https://horizon.iaudits.com.au/mcp
+claude mcp add --transport http horizon https://mcp.iaudits.com.au/mcp
 ```
 
 ---
@@ -76,8 +77,9 @@ or Node.js:
 ---
 
 ## 🌐 Discovery Endpoints
-- **Remote MCP Endpoint:** `https://horizon.iaudits.com.au/mcp`
-- **MCP Server Card:** `https://horizon.iaudits.com.au/.well-known/mcp.json`
+- **WAF-Free Edge MCP Endpoint (Recommended):** `https://mcp.iaudits.com.au/mcp`
+- **Direct Origin MCP Endpoint:** `https://horizon.iaudits.com.au/mcp`
+- **MCP Server Card:** `https://mcp.iaudits.com.au/.well-known/mcp.json` | `https://horizon.iaudits.com.au/.well-known/mcp.json`
 - **Concise LLM Spec (<10 KB, Probes in First 4 KB):** `https://horizon.iaudits.com.au/llms.txt`
 - **Full Reference Spec:** `https://horizon.iaudits.com.au/llms-full.txt`
 - **A2A Agent Card:** `https://horizon.iaudits.com.au/.well-known/agent.json`

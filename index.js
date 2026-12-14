@@ -9,7 +9,7 @@
 
 import readline from 'readline';
 
-const HORIZON_BASE_URL = process.env.HORIZON_API_URL || 'https://horizon.iaudits.com.au/api/';
+const HORIZON_BASE_URL = process.env.HORIZON_API_URL || 'https://mcp.iaudits.com.au/api/';
 
 const TOOLS = [
   {

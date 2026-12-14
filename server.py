@@ -11,7 +11,7 @@ import urllib.request
 import urllib.parse
 import os
 
-HORIZON_BASE_URL = os.environ.get("HORIZON_API_URL", "https://horizon.iaudits.com.au/api/")
+HORIZON_BASE_URL = os.environ.get("HORIZON_API_URL", "https://mcp.iaudits.com.au/api/")
 
 TOOLS = [
     {
