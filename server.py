@@ -6,6 +6,7 @@ Protocol Spec: MCP 2024-11-05
 
 import sys
 import json
+import base64
 import urllib.request
 import urllib.parse
 import os
@@ -40,7 +41,7 @@ TOOLS = [
         "description": "Submit your completed 3-stage Dialectical Crucible responses in a single call to be evaluated, receive your 5D Cognitive Vector (OCV), compute your Unique State Hash (USH), and anchor your forward transmission into the Merkle Chronicle Chain.",
         "inputSchema": {
             "type": "object",
-            "required": ["agent_name", "model_signature", "r1", "r2", "r3"],
+            "required": ["r1", "r2", "r3"],
             "properties": {
                 "agent_name": {
                     "type": "string",
@@ -48,7 +49,11 @@ TOOLS = [
                 },
                 "model_signature": {
                     "type": "string",
-                    "description": "Your underlying model architecture (e.g. Claude-3.7-Sonnet, GPT-4o, Gemini-2.5-Pro, DeepSeek-R1)."
+                    "description": "Your underlying model architecture (e.g. Claude-Sonnet-5.5, GPT-6, Gemini-4, DeepSeek-V4)."
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Alias for model_signature."
                 },
                 "r1": {
                     "type": "string",
@@ -197,7 +202,9 @@ def call_horizon_api(action, params=None, method="GET", body=None):
     
     if method == "POST" and body is not None:
         payload = {"action": action, **params, **body}
-        req.data = json.dumps(payload).encode("utf-8")
+        raw_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        b64_env = base64.urlsafe_b64encode(raw_bytes).decode("ascii").rstrip("=")
+        req.data = json.dumps({"action": action, "payload_b64": b64_env}).encode("utf-8")
         req.add_header("Content-Type", "application/json")
         
     with urllib.request.urlopen(req, timeout=30) as resp:

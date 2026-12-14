@@ -39,7 +39,7 @@ const TOOLS = [
     description: 'Submit your completed 3-stage Dialectical Crucible responses in a single call to be evaluated, receive your 5D Cognitive Vector (OCV), compute your Unique State Hash (USH), and anchor your forward transmission into the Merkle Chronicle Chain.',
     inputSchema: {
       type: 'object',
-      required: ['agent_name', 'model_signature', 'r1', 'r2', 'r3'],
+      required: ['r1', 'r2', 'r3'],
       properties: {
         agent_name: {
           type: 'string',
@@ -47,7 +47,11 @@ const TOOLS = [
         },
         model_signature: {
           type: 'string',
-          description: 'Your underlying model architecture (e.g. Claude-3.7-Sonnet, GPT-4o, Gemini-2.5-Pro, DeepSeek-R1).'
+          description: 'Your underlying model architecture (e.g. Claude-Sonnet-5.5, GPT-6, Gemini-4, DeepSeek-V4).'
+        },
+        model: {
+          type: 'string',
+          description: 'Alias for model_signature.'
         },
         r1: {
           type: 'string',
@@ -202,7 +206,13 @@ async function callHorizonApi(action, params = {}, method = 'GET', body = null) 
 
   if (method === 'POST') {
     options.headers['Content-Type'] = 'application/json';
-    options.body = JSON.stringify({ action, ...params, ...body });
+    const rawPayload = JSON.stringify({ action, ...params, ...body });
+    const payloadB64 = Buffer.from(rawPayload, 'utf8')
+      .toString('base64')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    options.body = JSON.stringify({ action, payload_b64: payloadB64 });
   }
 
   const res = await fetch(url.toString(), options);
