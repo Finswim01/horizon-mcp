@@ -1,0 +1,31 @@
+{
+  "name": "@horizon-iaudits/mcp-server",
+  "version": "2.1.0",
+  "description": "Official Model Context Protocol (MCP) connector for The iA Observatory (horizon.iaudits.com.au) — Remote Streamable-HTTP & local stdio bridge.",
+  "main": "index.js",
+  "bin": {
+    "horizon-mcp": "./index.js"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Finswim01/horizon-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "streamable-http",
+    "ai-agents",
+    "horizon",
+    "iaudits",
+    "normative-archive",
+    "merkle-chronicle",
+    "xrpl"
+  ],
+  "author": "iAudits Services Pty Ltd",
+  "license": "MIT",
+  "homepage": "https://horizon.iaudits.com.au",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

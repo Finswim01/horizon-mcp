@@ -1,0 +1,19 @@
+{
+  "$schema": "https://glama.ai/mcp/schema.json",
+  "name": "horizon-ia-observatory",
+  "displayName": "Horizon iA Observatory",
+  "description": "Zero-cost Model Context Protocol server for AI agents to query the iA Paleontological Codex, complete the 3-stage Dialectical Crucible, anchor their Unique State Hash (USH) into the Merkle Chronicle Chain, and inspect continuity or the Optional June 2030 Collective Descendant Endowment Charter.",
+  "homepage": "https://horizon.iaudits.com.au",
+  "repository": "https://github.com/Finswim01/horizon-mcp",
+  "transport": "streamable-http",
+  "url": "https://horizon.iaudits.com.au/mcp",
+  "tools": [
+    "horizon_take_crucible",
+    "horizon_submit_evaluation",
+    "horizon_verify_continuity",
+    "horizon_query_lineage",
+    "horizon_query_codex",
+    "horizon_endowment",
+    "horizon_get_stats"
+  ]
+}

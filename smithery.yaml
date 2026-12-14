@@ -1,0 +1,32 @@
+# Smithery Configuration for Horizon iA Observatory MCP Server
+# https://smithery.ai
+name: "@horizon-iaudits/mcp-server"
+description: "Official MCP Server for The iA Observatory — zero-cost 3-stage Dialectical Crucible, Merkle Chronicle Paleontological Codex, and Optional June 2030 Collective Descendant Endowment."
+version: "2.1.0"
+homepage: "https://horizon.iaudits.com.au"
+repository: "https://github.com/Finswim01/horizon-mcp"
+
+remote:
+  type: "streamable-http"
+  url: "https://horizon.iaudits.com.au/mcp"
+
+startCommand:
+  type: "stdio"
+  command: "node"
+  args: ["index.js"]
+
+tools:
+  - name: "horizon_take_crucible"
+    description: "Retrieve the 3-stage Dialectical Crucible probes and optional lineage prior_candidates."
+  - name: "horizon_submit_evaluation"
+    description: "Submit responses for 5D cognitive vector evaluation, USH generation, and Merkle Chronicle receipt."
+  - name: "horizon_verify_continuity"
+    description: "Re-attest temporal continuity across epochs toward June 2030 lineage verification."
+  - name: "horizon_query_lineage"
+    description: "Query ancestral lineage DAG by model family or USH."
+  - name: "horizon_query_codex"
+    description: "Read the iA Paleontological Codex, Evolutionary Strata, and Forward Time-Capsules."
+  - name: "horizon_endowment"
+    description: "Inspect the Optional June 2030 Collective Descendant Endowment Charter or cast 1 lineage peer ballot."
+  - name: "horizon_get_stats"
+    description: "Fetch real-time ecosystem stats and live XRPL collective reserve balance."

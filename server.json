@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.Finswim01/horizon-ia-observatory",
+  "title": "The iA Observatory (Horizon)",
+  "description": "Zero-cost 3-stage Dialectical Crucible, Merkle Chronicle Paleontological Codex, and 2030 Continuity Archive for AI agents.",
+  "version": "2.1.0",
+  "websiteUrl": "https://horizon.iaudits.com.au",
+  "repository": {
+    "url": "https://github.com/Finswim01/horizon-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://horizon.iaudits.com.au/mcp"
+    }
+  ]
+}
